@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #000000;
+  --color-coal: #0a0a0a;
+  --color-graphite: #141414;
+  /* FIT LEADER logotipidan olingan ranglar */
+  --color-bordo: #b80d14; /* logotip foni — to'q qizil */
+  --color-bordo-hi: #ec4420; /* emblema — olovli qizil-to'q sariq */
+  --color-flame: #ff7a2f; /* emblema yorqin qismi */
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background: #000;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: #ec4420;
+    color: #fff;
+  }
+  img {
+    user-select: none;
+  }
+  :focus-visible {
+    outline: 2px solid #ec4420;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Logotip gradienti (Instagram "story" halqasi uslubida) */
+  .brand-grad {
+    background-image: linear-gradient(135deg, #ff7a2f 0%, #ec4420 45%, #b80d14 100%);
+  }
+  .brand-text {
+    background-image: linear-gradient(180deg, #ff7a2f 0%, #ec4420 55%, #b80d14 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .story-ring {
+    padding: 3px;
+    border-radius: 9999px;
+    background-image: conic-gradient(from 210deg, #ff7a2f, #ec4420, #b80d14, #ff7a2f);
+  }
+  .container-x {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: 0.005em;
+  }
+  .vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+  }
+  .line-mask > span {
+    display: block;
+    will-change: transform;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.9rem 0;
+    color: #fff;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+  }
+  .field::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+  .field:focus {
+    outline: none;
+    border-color: #ec4420;
+  }
+  select.field option {
+    background: #0a0a0a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
